@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Surprise Maker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(145deg,#ffdce8,#f69abb 55%,#7d174a);font-family:Arial,sans-serif;color:#72183f;min-height:100vh}
+.wrap{max-width:460px;margin:auto;background:#fff7fa;border-radius:28px;padding:22px;box-shadow:0 18px 55px #50102f66}
+h1,h2{font-family:Georgia,serif;text-align:center;color:#a51e5b}h1{font-size:2.1rem;margin:8px 0}p{text-align:center;line-height:1.55}
+.tag{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#c34d7d;font-weight:bold}
+label{display:block;font-weight:bold;margin:14px 0 6px}input,textarea{width:100%;padding:13px;border:1px solid #e9a0bd;border-radius:12px;font-size:16px;background:white;color:#68203f}textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:30px;padding:14px 20px;background:linear-gradient(100deg,#f33e7c,#ad1556);color:white;font-size:15px;font-weight:bold;width:100%;margin-top:14px;cursor:pointer}
+button.alt{background:white;color:#a51e5b;border:1px solid #e9a0bd}
+#preview{display:none;margin-top:24px;text-align:center;padding:22px 15px;border-radius:22px;background:linear-gradient(160deg,#fff0f6,#ffd0e1);overflow:hidden}
+#preview.show{display:block}.photo{width:170px;height:170px;object-fit:cover;border-radius:22px;border:6px solid white;box-shadow:0 8px 25px #a51e5b33;margin:12px auto}
+.big{font-size:65px;margin:12px}.wish{font-family:Georgia,serif;font-size:27px;color:#a51e5b}.message{line-height:1.6}.tiny{font-size:11px;color:#a65b7c;text-align:center;margin-top:20px}
+#preview .confetti{font-size:23px;letter-spacing:7px}
+@media print{body{background:white;padding:0}.wrap>h1,.wrap>.tag,.form,.tiny{display:none!important}.wrap{box-shadow:none}.wrap #preview{display:block!important}}
+</style></head>
+<body><main class="wrap">
+<div class="tag">Create a little magic</div>
+<h1>Birthday Surprise Maker 🎀</h1>
+<p>Create a personal birthday surprise for someone special. Add a name, photo and your own message!</p>
+<section class="form">
+<label for="person">Birthday person's name</label>
+<input id="person" maxlength="45" placeholder="e.g. Alex">
+<label for="message">Your birthday message</label>
+<textarea id="message" maxlength="500" placeholder="Write a sweet birthday message...">Wishing you a day full of love, laughter and unforgettable memories. May all your dreams come true!</textarea>
+<label for="photo">Choose a photo</label>
+<input id="photo" type="file" accept="image/*">
+<button onclick="makeSurprise()">Create My Birthday Surprise ✨</button>
+</section>
+<section id="preview">
+<div class="confetti">🎈 ✨ 🌸 💗 🎉</div>
+<div class="big">🎂</div>
+<div class="tag">Today is all about you</div>
+<div class="wish">Happy Birthday, <span id="outName">Someone Special</span>!</div>
+<img id="outPhoto" class="photo" alt="Birthday photo" style="display:none">
+<p class="message" id="outMessage"></p>
+<div class="big">💖</div>
+<p>May your new year bring beautiful moments, big smiles and endless happiness!</p>
+<div class="confetti">🌷 🎁 💫 🎈</div>
+<button onclick="downloadCard()">Download Birthday Surprise</button>
+<button class="alt" onclick="window.print()">Save as PDF</button>
+</section>
+<p class="tiny">Your photo stays in your browser in this demo. It is not uploaded to a server.</p>
+</main>
+<script>
+let selectedPhoto='';
+document.getElementById('photo').addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0]; if(!f)return;
+ if(!f.type.startsWith('image/')){alert('Please choose an image file.');return;}
+ const r=new FileReader();r.onload=()=>{selectedPhoto=r.result};r.readAsDataURL(f);
+});
+function makeSurprise(){
+ const name=document.getElementById('person').value.trim()||'Someone Special';
+ const msg=document.getElementById('message').value.trim()||'Wishing you a wonderful birthday!';
+ document.getElementById('outName').textContent=name;
+ document.getElementById('outMessage').textContent=msg;
+ const img=document.getElementById('outPhoto');
+ if(selectedPhoto){img.src=selectedPhoto;img.style.display='block'}else{img.style.display='none'}
+ document.getElementById('preview').classList.add('show');
+ document.getElementById('preview').scrollIntoView({behavior:'smooth'});
+}
+function downloadCard(){
+ if(!document.getElementById('preview').classList.contains('show')){alert('Create your surprise first.');return;}
+ window.print();
+}
+</script></body></html>
